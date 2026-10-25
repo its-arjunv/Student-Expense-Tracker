@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading - Student Expense Tracker</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%230a9f50%22/><text x=%2250%22 y=%2270%22 font-size=%2264%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22>₹</text></svg>">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="loading-page">
+        <div class="loading-box">
+            <div class="brand-mark" style="margin: 0 auto;">₹</div>
+            <h1>Student Expense Tracker</h1>
+            <p id="loadingStatus">Loading your dashboard...</p>
+            <div class="loading-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+                <div class="loading-progress" id="loadingProgress"></div>
+            </div>
+            <p class="loading-percent" id="loadingPercent">0%</p>
+            <p style="margin-top: 18px; font-size: 13px;">
+                <a href="home.html" style="color: var(--brand-green); text-decoration: none; font-weight: 600;">
+                    Skip to Home →
+                </a>
+            </p>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
