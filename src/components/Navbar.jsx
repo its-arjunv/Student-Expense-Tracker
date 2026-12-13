@@ -1,14 +1,26 @@
 import React, { useState } from 'react';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { useApp } from '../context/AppContext.jsx';
 
-export default function Navbar({ currentUser, isDarkMode, onToggleTheme, onSignOut }) {
+export default function Navbar() {
+  const { currentUser, isDarkMode, toggleTheme, logout } = useApp();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const navigate = useNavigate();
+
+  const closeMenu = () => setMobileMenuOpen(false);
+
+  const handleLogout = async () => {
+    closeMenu();
+    await logout();
+    navigate('/login');
+  };
 
   return (
     <header className="navbar">
-      <a href="home.html" className="brand">
+      <Link to="/" className="brand" onClick={closeMenu}>
         <span className="brand-mark">₹</span>
         Student Expense Tracker
-      </a>
+      </Link>
 
       <button
         type="button"
@@ -16,31 +28,53 @@ export default function Navbar({ currentUser, isDarkMode, onToggleTheme, onSignO
         id="mobileMenuBtn"
         aria-label="Toggle navigation"
         aria-expanded={mobileMenuOpen}
-        onClick={() => setMobileMenuOpen(prev => !prev)}
+        onClick={() => setMobileMenuOpen((prev) => !prev)}
       >
         {mobileMenuOpen ? '✕' : '☰'}
       </button>
 
       <div className={`nav-controls ${mobileMenuOpen ? 'open' : ''}`} id="navControls">
         <nav className="nav-links" aria-label="Main Navigation">
-          <a href="home.html" className="active">Home</a>
-          <a href="tracker.html">Dashboard</a>
-          <a href="tracker.html#expensesSection">Expenses</a>
-          <a href="calendar.html">Calendar</a>
-          <a href="savings.html">Savings</a>
-          <a href="tracker.html#reportsSection">Reports</a>
+          <NavLink to="/" end onClick={closeMenu}>
+            Home
+          </NavLink>
+          <NavLink to="/dashboard" onClick={closeMenu}>
+            Dashboard
+          </NavLink>
+          <NavLink to="/expenses" onClick={closeMenu}>
+            Expenses
+          </NavLink>
+          <NavLink to="/budget" onClick={closeMenu}>
+            Budget
+          </NavLink>
+          <NavLink to="/savings" onClick={closeMenu}>
+            Savings
+          </NavLink>
+          <NavLink to="/calendar" onClick={closeMenu}>
+            Calendar
+          </NavLink>
+          <NavLink to="/reports" onClick={closeMenu}>
+            Reports
+          </NavLink>
+          <NavLink to="/settings" onClick={closeMenu}>
+            Settings
+          </NavLink>
 
           {!currentUser ? (
             <>
-              <a href="signup.html" id="navSignUp">Sign Up</a>
-              <a href="signin.html" id="navSignIn">Sign In</a>
+              <NavLink to="/signup" id="navSignUp" onClick={closeMenu}>
+                Sign Up
+              </NavLink>
+              <NavLink to="/login" id="navSignIn" onClick={closeMenu}>
+                Sign In
+              </NavLink>
             </>
           ) : (
             <button
               type="button"
               className="nav-link-btn js-signout-btn"
               id="navSignOut"
-              onClick={onSignOut}
+              onClick={handleLogout}
             >
               Logout ({currentUser.name.split(' ')[0]})
             </button>
@@ -50,7 +84,8 @@ export default function Navbar({ currentUser, isDarkMode, onToggleTheme, onSignO
         <button
           type="button"
           className="theme-toggle-btn"
-          onClick={onToggleTheme}
+          id="themeToggleBtn"
+          onClick={toggleTheme}
           aria-label={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
         >
           {isDarkMode ? '☀️ Light' : '🌙 Dark'}

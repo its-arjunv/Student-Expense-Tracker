@@ -1,8 +1,8 @@
 {
   "name": "student-expense-tracker",
   "private": true,
-  "version": "2.0.0",
-  "description": "Student Expense Tracker College Project with React Homepage, Savings Management, and Day-Wise Expense Calendar",
+  "version": "3.0.0",
+  "description": "Student Expense Tracker - Complete React 18 SPA (CE3 Evaluation Upgrade by Team CODE NOVA)",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,10 +11,11 @@
   },
   "dependencies": {
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^4.3.1",
-    "vite": "^5.4.0"
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11"
   }
 }

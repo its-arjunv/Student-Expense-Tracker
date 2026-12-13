@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+  <rect width="80" height="80" rx="16" fill="#e6f6ed"/>
+  <ellipse cx="40" cy="46" rx="23" ry="17" fill="#0a9f50"/>
+  <circle cx="40" cy="22" r="8" fill="#f59e0b"/>
+  <text x="40" y="26" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#ffffff">₹</text>
+  <rect x="33" y="36" width="14" height="4" rx="2" fill="#17352a"/>
+  <circle cx="52" cy="43" r="2.5" fill="#ffffff"/>
+</svg>
